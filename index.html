@@ -142,7 +142,8 @@ var PH_NUOVI=[
 'Oggi, ovunque ti trovi, trova 3 cose che ti piacciono e ringrazia.',
 'Pensiero dell\'abbondanza: credo profondamente che le cose destinate a me arriveranno a me. Non devo forzare nessuna situazione, non devo trattenere nessuna persona: se è destinata a me, arriverà da me.',
 'Tutto quello che ci succede, le persone che incontriamo, i nostri partner: è tutto una lezione per noi.',
-'Se una cosa mi ha lasciata, se è uscita dalla mia vita, è perché mi deve arrivare qualcosa di meglio.'];
+'Se una cosa mi ha lasciata, se è uscita dalla mia vita, è perché mi deve arrivare qualcosa di meglio.',
+'La cosa veramente mia non può lasciarmi. Se mi abbandona, se la perdo, vuol dire che non era destinata a me: mi aspetta qualcosa di meglio.'];
 var PH=['Il cervello nota ciò su cui lo alleno a guardare: oggi cosa scelgo di notare?',
 'Quello che ripeto a me stessa diventa il filtro con cui leggo la giornata.',
 'Un piccolo gesto ripetuto vale più di un grande slancio una volta sola.',
@@ -230,8 +231,12 @@ function norm(o){
     o.mig.ottanta=1;
   }
   if(!o.mig.meglio){
-    if(Array.isArray(o.phrases)&&o.phrases.length){var fm=PH_NUOVI[PH_NUOVI.length-1];if(o.phrases.indexOf(fm)<0)o.phrases.push(fm)}
+    if(Array.isArray(o.phrases)&&o.phrases.length){var fm=PH_NUOVI[4];if(o.phrases.indexOf(fm)<0)o.phrases.push(fm)}
     o.mig.meglio=1;
+  }
+  if(!o.mig.cosamia){
+    if(Array.isArray(o.phrases)&&o.phrases.length&&o.phrases.indexOf(PH_NUOVI[5])<0)o.phrases.push(PH_NUOVI[5]);
+    o.mig.cosamia=1;
   }
   o.u=o.u||0;o.lastBackup=o.lastBackup||0;return o;
 }
