@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Il mio anno</title>
-<meta name="theme-color" content="#5A3E2E">
+<meta name="theme-color" content="#F4EDE3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Il mio anno">
@@ -17,13 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EFE9E2;--card:#FBF8F5;--track:#DDD3C8;--border:#D3C7BA;--ink:#2B211C;--muted:#6A5A4E;
-  --primary:#5A3E2E;--onp:#FBF8F5;--sage:#5E7358;--sage2:#8AA283;--rosa:#EBC9C4;--rosa2:#E4B8B2;--rosa3:#D49A94;
-  --onsage:#FBF8F5;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#1F1814;--card:#2A211C;--track:#3B2F28;--border:#4A3B32;--ink:#F1E8DF;--muted:#B8A799;
-    --primary:#D9B59A;--onp:#2B211C;--sage:#8FAA88;--sage2:#7B9575;--rosa:#5A3B38;--rosa2:#8A5C57;--rosa3:#B87D77;--onsage:#1F1814;}
+  color-scheme:light;
+  --bg:#F4EDE3;--card:#FFFBF5;--track:#E2D6C6;--border:#E2D6C6;--ink:#241C17;--muted:#665749;
+  --primary:#16525A;--onp:#FFFFFF;--sage:#4C6236;--sage2:#1F5F7A;--rosa:#EFE0CB;--onsage:#FFFFFF;
+  --cal1:#EBC9C4;--cal2:#E4B8B2;--cal3:#5E7358;--caltrack:#DDD3C8;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -52,7 +49,7 @@ input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);backgr
 textarea{resize:vertical;min-height:110px;line-height:1.5}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 :focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-.gr{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.gr{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
 .hab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:48px;padding:8px 14px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg);font-weight:600}
 .hab.on{background:var(--sage);border-color:var(--sage);color:var(--onsage)}
 .hab .nm{flex:1}
@@ -66,11 +63,11 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 .pers textarea{min-height:70px}
 .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--outline,#8B7A6C);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
 .hab.on .ck{border-color:var(--onsage)}
-.glasses{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.gl{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);font-size:18px}
-.gl.on{background:var(--sage2);border-color:var(--sage2)}
-.wbox{padding:10px 14px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg)}
-.wbox.on{border-color:var(--sage)}
+.glasses{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.gl{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);color:var(--sage2);display:flex;align-items:center;justify-content:center;padding:0}
+.gl.on{background:var(--sage2);border-color:var(--sage2);color:#fff}
+.wbox{padding:10px;border-radius:20px;background:var(--card)}
+.wbox.on{box-shadow:inset 0 0 0 2.5px var(--sage2)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);font-weight:700}
 .chip.on{background:var(--primary);color:var(--onp);border-color:var(--primary)}
@@ -85,10 +82,30 @@ nav button{flex:1;max-width:220px;min-height:48px;border-radius:999px;border:non
 nav button[aria-current=page]{background:var(--primary);color:var(--onp)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
 .cal .h{font-size:12px;text-align:center;color:var(--muted);font-weight:700}
-.cal .c{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--track);color:var(--ink)}
-.cal .c.l1{background:var(--rosa)} .cal .c.l2{background:var(--rosa2)} .cal .c.l3{background:var(--sage);color:var(--onsage)}
+.cal .c{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--caltrack);color:var(--ink)}
+.cal .c.l1{background:var(--cal1)} .cal .c.l2{background:var(--cal2)} .cal .c.l3{background:var(--cal3);color:#FBF8F5}
 .cal .c.t{outline:2.5px solid var(--primary);outline-offset:1px}
 .cal .c.e{background:transparent}
+.week{display:flex;justify-content:space-between;margin-bottom:14px}
+.wd{border:0;background:transparent;padding:0;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--muted)}
+.wd:disabled{opacity:.55;cursor:default}
+.ring{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ring i{width:34px;height:34px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:var(--ink)}
+.wd[aria-pressed=true] .ring i{background:var(--ink);color:var(--card)}
+.ic{width:42px;height:42px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.hab.card-h{min-height:62px;padding:8px 12px 8px 10px;border-radius:20px;border:0;background:var(--card)}
+.hab.card-h.on{background:var(--c);color:#fff}
+.hab.card-h.on .ic{background:#fff;color:var(--c)}
+.hab.card-h .ck{width:30px;height:30px;border:2px solid var(--c);color:var(--c)}
+.hab.card-h.on .ck{background:#fff;border-color:#fff}
+.stats{display:flex;gap:8px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border-radius:20px;padding:12px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.stat b{display:block;font-size:28px;color:var(--ink)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,22px);gap:5px;align-items:center;min-height:34px;font-size:12px;font-weight:700}
+.pg .nm{display:flex;gap:6px;align-items:center;min-width:0}
+.pg .nm svg{color:var(--c);flex:none}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--track)}
+.dot.on{background:var(--c)}
 .goal{display:flex;gap:10px;align-items:center;padding:6px 0}
 .goal .tx{flex:1}
 .goal.done .tx{text-decoration:line-through;opacity:.6}
@@ -111,6 +128,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   <button class="tb" data-a="tab" data-v="oggi">Oggi</button>
   <button class="tb" data-a="tab" data-v="anno">Anno</button>
   <button class="tb" data-a="tab" data-v="mese">Mese</button>
+  <button class="tb" data-a="tab" data-v="progressi">Progressi</button>
 </nav>
 <input type="file" id="impf" accept="application/json,.json" hidden>
 <script>
@@ -118,7 +136,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 'use strict';
 var LS='nicole-app-abitudini-v1';
 var SPH=['Salute e corpo','Relazioni','Famiglia','Lavoro','Soldi','Crescita personale','Tempo libero','Casa e ambiente'];
-var WCOL=['#5A3E2E','#E8C4C0','#5E7358','#C9A27A','#B7C7AE','#3A2C25','#D49A94','#8B5E3C'];
+var WCOL=['#16525A','#8F5A0A','#55406E','#9E4527','#1F5F7A','#4C6236','#7C2F2F','#5E4330'];
 var PH=['Il cervello nota ciò su cui lo alleno a guardare: oggi cosa scelgo di notare?',
 'Quello che ripeto a me stessa diventa il filtro con cui leggo la giornata.',
 'Un piccolo gesto ripetuto vale più di un grande slancio una volta sola.',
@@ -306,6 +324,45 @@ function freqSel(attr,val){
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 var GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 
+var ICO={onda:'<path d="M3 9c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/>',
+sole:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+aria:'<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3"/>',
+tazza:'<path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1a3 3 0 0 1 0 6h-1M9 3v3M13 3v3"/>',
+goccia:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+passi:'<circle cx="13" cy="4" r="2"/><path d="M12 8l-2 6 4 3 1 5M10 14l-3 7M12 8l3 4h3M12 8L8 10v3"/>',
+peso:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',
+loto:'<path d="M12 5c3 3 3 8 0 12-3-4-3-9 0-12zM3 10c5 0 8 3 9 7-5 1-8-2-9-7zM21 10c-5 0-8 3-9 7 5 1 8-2 9-7z"/>',
+cuore:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/>',
+agenda:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',
+stella:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>'};
+var STILI={'h-linfatico':['onda',0],'h-luce':['sole',1],'h-vacuum':['aria',2],'h-acquacalda':['tazza',3],'h-acqua':['goccia',4],'h-camminata':['passi',5],'h-palestra':['peso',6],'h-meditazione':['loto',7],'h-gratitudine':['cuore',3],'h-recap':['agenda',0]};
+function stile(h){var s=STILI[h.id];if(!s){var i=S.habits.indexOf(h);s=['stella',(i<0?0:i)%8]}return {i:s[0],c:WCOL[s[1]]}}
+function icona(n,z){return '<svg width="'+(z||22)+'" height="'+(z||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'}
+function lunedi(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7)}
+function settimana(d){var m=lunedi(d),a=[];for(var i=0;i<7;i++)a.push(new Date(m.getFullYear(),m.getMonth(),m.getDate()+i));return a}
+function vSettimana(){
+  var tk=dkey(new Date()),sel=dkey(cur);
+  return '<div class="week">'+settimana(cur).map(function(x){var k=dkey(x),p=Math.round(ratio(k)*100);
+    return '<button class="wd" data-a="dpick" data-v="'+k+'" aria-pressed="'+(k===sel)+'" aria-label="'+GIORNI[x.getDay()]+' '+x.getDate()+', '+p+'% fatto"'+(k>tk?' disabled':'')+'><span class="ring" style="background:conic-gradient(#9E4527 '+p+'%,var(--track) 0)"><i>'+x.getDate()+'</i></span>'+'DLMMGVS'.charAt(x.getDay())+'</button>';
+  }).join('')+'</div>';
+}
+
+/* ---------- PROGRESSI ---------- */
+function vProgressi(){
+  var oggi=new Date(),tk=dkey(oggi),gg=settimana(oggi),somma=0,n=0,spunte=0,fila=0;
+  gg.forEach(function(x){var k=dkey(x);if(k>tk)return;somma+=ratio(k);n++;var d=S.days[k];if(d)S.habits.forEach(function(h){if(h.kind==='water'?(d.water||0)>=8:!!(d.done&&d.done[h.id]))spunte++})});
+  var x=new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate());
+  if(ratio(dkey(x))<.5)x.setDate(x.getDate()-1);
+  while(ratio(dkey(x))>=.5&&fila<3650){fila++;x.setDate(x.getDate()-1)}
+  var h='<div class="stats"><div class="stat"><b>'+(n?Math.round(somma/n*100):0)+'%</b>completate</div><div class="stat"><b>'+fila+'</b>giorni di fila</div><div class="stat"><b>'+spunte+'</b>spunte</div></div>';
+  h+='<div class="card" style="padding:14px 12px"><h2>Questa settimana</h2><div class="pg"><span></span>'+['L','M','M','G','V','S','D'].map(function(l){return '<span style="text-align:center;color:var(--muted)">'+l+'</span>'}).join('')+'</div>';
+  S.habits.forEach(function(hb){var st=stile(hb);
+    h+='<div class="pg" style="--c:'+st.c+'"><span class="nm">'+icona(st.i,18)+'<span>'+esc(hb.name)+'</span></span>'+gg.map(function(g){var d=S.days[dkey(g)],ok=!!d&&(hb.kind==='water'?(d.water||0)>=8:!!(d.done&&d.done[hb.id]));return '<span class="dot'+(ok?' on':'')+'" role="img" aria-label="'+GIORNI[g.getDay()]+(ok?': fatta':': no')+'"></span>'}).join('')+'</div>';
+  });
+  h+='<p class="small muted" style="margin:10px 0 0">Percentuale e spunte sono di questa settimana. «Giorni di fila» conta i giorni con almeno metà delle abitudini fatte.</p></div>';
+  return h;
+}
+
 /* ---------- COLLEGAMENTO FOGLIO ---------- */
 function vLink(){
   var h='<h3 style="margin-top:6px">Foglio Google</h3>';
@@ -378,16 +435,17 @@ function vOggi(){
   h+='<div class="row sp" style="margin-bottom:12px"><button class="btn sm" data-a="dprev" aria-label="Giorno precedente">‹</button>'+
      '<div style="text-align:center"><b>'+GIORNI[cur.getDay()]+' '+cur.getDate()+' '+MESI[cur.getMonth()]+'</b>'+(today?'':'<br><button class="btn sm" data-a="dtoday" style="margin-top:4px">Torna a oggi</button>')+'</div>'+
      '<button class="btn sm" data-a="dnext" aria-label="Giorno successivo"'+(today?' disabled':'')+'>›</button></div>';
+  h+=vSettimana();
   h+=vBanner();
   h+='<div class="card soft"><h3>Pensiero del giorno</h3><p style="margin:0;font-size:18px;font-weight:600">'+esc(ph[idx])+'</p></div>';
   /* abitudini */
-  h+='<div class="card"><div class="row sp"><h2 style="margin:0">Le mie abitudini</h2><span class="badge'+(S.habits.length&&nd===S.habits.length?' ok':'')+'">'+nd+' di '+S.habits.length+'</span></div><div class="gr">';
+  h+='<div><div class="row sp"><h2 style="margin:0">Le mie abitudini</h2><span class="badge'+(S.habits.length&&nd===S.habits.length?' ok':'')+'">'+nd+' di '+S.habits.length+'</span></div><div class="gr">';
   if(!S.habits.length)h+='<p class="muted small">Non hai ancora abitudini. Aggiungine una qui sotto.</p>';
   S.habits.forEach(function(hb){
     if(hb.kind==='water'){
       var w=d.water||0,on=w>=8;
-      h+='<div class="wbox'+(on?' on':'')+'"><div class="row sp"><b>'+esc(hb.name)+'</b><span class="small muted">'+(w*0.25).toString().replace('.',',')+' L</span></div><div class="glasses">';
-      for(var i=1;i<=8;i++)h+='<button class="gl'+(i<=w?' on':'')+'" data-a="water" data-v="'+i+'" aria-label="Bicchiere '+i+'" aria-pressed="'+(i<=w)+'">💧</button>';
+      var sw=stile(hb);h+='<div class="wbox'+(on?' on':'')+'" style="--c:'+sw.c+'"><div class="row sp"><span class="row"><span class="ic">'+icona(sw.i)+'</span><b>'+esc(hb.name)+'</b></span><span class="small muted">'+(w*0.25).toString().replace('.',',')+' L</span></div><div class="glasses">';
+      for(var i=1;i<=8;i++)h+='<button class="gl'+(i<=w?' on':'')+'" data-a="water" data-v="'+i+'" aria-label="Bicchiere '+i+'" aria-pressed="'+(i<=w)+'">'+icona('goccia',20)+'</button>';
       h+='</div><div class="small muted" style="margin-top:6px">Ogni goccia è un bicchiere da 0,25 L</div></div>';
     }else{
       var o=!!d.done[hb.id],cls=o?' on':'',sub=hb.note||'',cnt='';
@@ -397,7 +455,8 @@ function vOggi(){
         sub=full?'Obiettivo della settimana raggiunto!':(o?'Fatta in questo giorno':(hb.note||'Questa settimana'));
         cnt='<span class="cnt">'+Math.min(wc,hb.perWeek)+'/'+hb.perWeek+'</span>';
       }
-      h+='<button class="hab'+cls+'" data-a="hab" data-v="'+esc(hb.id)+'" aria-pressed="'+o+'"><span class="ck">'+(o||cls===' on'?'✓':'')+'</span><span class="nm">'+esc(hb.name)+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</span>'+cnt+'</button>';
+      var st=stile(hb),acc=o||cls===' on';
+      h+='<button class="hab card-h'+(acc?' on':'')+'" style="--c:'+st.c+'" data-a="hab" data-v="'+esc(hb.id)+'" aria-pressed="'+o+'"><span class="ic">'+icona(st.i)+'</span><span class="nm">'+esc(hb.name)+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</span>'+cnt+'<span class="ck">'+(acc?'✓':'')+'</span></button>';
       if(typeof hb.list==='string'){
         var hi=S.habits.indexOf(hb);
         h+='<details style="margin:-4px 0 0 14px"><summary class="small">📋 Elenco degli esercizi</summary><textarea data-p="habits.'+hi+'.list" placeholder="Scrivi un esercizio per riga" aria-label="Elenco esercizi '+esc(hb.name)+'">'+esc(hb.list)+'</textarea></details>';
@@ -405,9 +464,9 @@ function vOggi(){
     }
   });
   h+='</div>';
-  h+='<details><summary>Gestisci le abitudini</summary>';
+  h+='<div class="card" style="margin:0 0 14px;padding:6px 18px"><details><summary>Gestisci le abitudini</summary>';
   h+=S.habits.map(function(hb){return '<div class="goal"><span class="tx">'+esc(hb.name)+(hb.kind==='water'?' <span class="badge">acqua</span>':'')+'</span>'+(hb.kind==='water'?'':freqSel('data-fq="'+esc(hb.id)+'"',hb.perWeek||0))+'<button class="x" data-a="delhab" data-v="'+esc(hb.id)+'" aria-label="Elimina '+esc(hb.name)+'">✕</button></div>'}).join('');
-  h+='<div class="row" style="margin-top:6px"><input type="text" id="newhab" placeholder="Nuova abitudine (es. camminata)" style="flex:1" aria-label="Nuova abitudine">'+freqSel('id="newfq"',0)+'<button class="btn fill sm" data-a="addhab">Aggiungi</button></div></details></div>';
+  h+='<div class="row" style="margin-top:6px"><input type="text" id="newhab" placeholder="Nuova abitudine (es. camminata)" style="flex:1" aria-label="Nuova abitudine">'+freqSel('id="newfq"',0)+'<button class="btn fill sm" data-a="addhab">Aggiungi</button></div></details></div></div>';
   /* sera */
   h+='<div class="card"><h2>🌙 Sera – fermarsi un momento</h2>';
   if(today&&hr>=18)h+='<p class="small muted">È sera: prenditi qualche minuto per te.</p>';
@@ -599,9 +658,9 @@ function vMese(){
 function render(){
   var y=window.scrollY;
   var m=$('#main');
-  m.innerHTML=tab==='oggi'?vOggi():tab==='anno'?vAnno():vMese();
+  m.innerHTML=tab==='oggi'?vOggi():tab==='anno'?vAnno():tab==='progressi'?vProgressi():vMese();
   document.querySelectorAll('.tb').forEach(function(b){b.setAttribute('aria-current',b.dataset.v===tab?'page':'false')});
-  $('#ttl').textContent={oggi:'Oggi',anno:'Il mio anno',mese:'Il mio mese'}[tab];
+  $('#ttl').textContent={oggi:'Oggi',anno:'Il mio anno',mese:'Il mio mese',progressi:'Progressi'}[tab];
   $('#sub').textContent='Ciao Nicole';
   window.scrollTo(0,y);
 }
@@ -623,6 +682,7 @@ function onClick(e){
     case 'tab':tab=v;step=null;render();window.scrollTo(0,0);return;
     case 'dprev':cur.setDate(cur.getDate()-1);render();return;
     case 'dnext':if(dkey(cur)<dkey(new Date())){cur.setDate(cur.getDate()+1);render()}return;
+    case 'dpick':var pz=v.split('-');cur=new Date(+pz[0],+pz[1]-1,+pz[2]);render();return;
     case 'dtoday':cur=new Date();render();return;
     case 'addgrat':day(k).grat.push('');touch();render();return;
     case 'hab':d=day(k);var hx=S.habits.filter(function(x){return x.id===v})[0];if(hx&&hx.perWeek&&!d.done[v]&&weekCount(hx,cur)>=hx.perWeek)return;d.done[v]=!d.done[v];touch();render();return;
